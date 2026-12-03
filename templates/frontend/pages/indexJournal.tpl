@@ -90,6 +90,9 @@
 
 	{/if}
 
+	{* Push the content after the current issue's header below the homepage image *}
+	<div class="homepage-issue-content{if $homepageImage && $issue}{if $issue->hasDescription()} issue-full-data{elseif $issue->getLocalizedCoverImageUrl()} issue-image-cover{else} issue-only-image{/if}{/if}">
+
 	{* display announcements before full issue *}
 	{if $numAnnouncementsHomepage && $announcements|@count}
 	<section class="row homepage-announcements">
@@ -113,8 +116,9 @@
 	{/if}
 
 	{if $issue}
-		<div class="row issue-wrapper{if $homepageImage && $issue->hasDescription()} issue-full-data{elseif $homepageImage && $issue->getLocalizedCoverImageUrl()} issue-image-cover{elseif $homepageImage} issue-only-image{/if}">
+		<div class="row issue-wrapper">
 			<div class="col-12 col-lg-9">
+				<h2 class="visually-hidden">{translate key="issue.toc"}</h2>
 				{include file="frontend/objects/issue_toc.tpl" sectionHeading="h3"}
 			</div>
 		</div>
@@ -125,6 +129,7 @@
 			</a>
 		</div>
 	{/if}
+	</div><!-- .homepage-issue-content -->
 
 	{* Additional Homepage Content *}
 	{if $additionalHomeContent}

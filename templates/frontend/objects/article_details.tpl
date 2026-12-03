@@ -157,6 +157,12 @@
 									{/if}
 								{/foreach}
 							{/if}
+							{assign var=authorUserGroup value=$userGroupsById[$author->getData('userGroupId')]}
+							{if $authorUserGroup->showTitle}
+								<div class="article-details-author-user-group">
+									{$authorUserGroup->getLocalizedData('name')|escape}
+								</div>
+							{/if}
 							{if $author->getData('orcid')}
 								<div class="article-details-author-orcid">
 									<a href="{$author->getData('orcid')|escape}" target="_blank">

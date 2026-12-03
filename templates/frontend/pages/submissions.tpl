@@ -44,7 +44,7 @@
 				{/if}
 
 				{if $currentContext->getLocalizedData('authorGuidelines')}
-					<div class="submissions-author-guidelines">
+					<div class="submissions-author-guidelines" id="authorGuidelines">
 						<h2>
 							{translate key="about.authorGuidelines"}
 							{include file="frontend/components/editLink.tpl" page="management" op="settings" path="workflow" anchor="submission/instructions" sectionTitleKey="about.authorGuidelines"}
