@@ -16,7 +16,7 @@
 			<div class="page-content">
 				{if $about}
 					<div class="site-about">
-						{$about|nl2br}
+						{$about}
 					</div>
 				{/if}
 			</div>
@@ -42,7 +42,7 @@
 											{$journal->getLocalizedName()|escape}
 										</a>
 									</h3>
-									<div class="site-journal-description">{$description|nl2br}</div>
+									<div class="site-journal-description">{$description}</div>
 									<p class="links">
 										<a class="btn" href="{$url|escape}">
 											{translate key="site.journalView"}
