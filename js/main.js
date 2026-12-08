@@ -62,28 +62,25 @@
 		return;
 	}
 
-	const checkboxReviewerInterests = document.querySelector('#reviewerOptinGroup input[type="checkbox"]');
-	if (!checkboxReviewerInterests) {
+	const reviewerCheckboxes = document.querySelectorAll('#reviewerOptinGroup input[type="checkbox"]');
+	if (!reviewerCheckboxes.length) {
 		return;
 	}
 
 	/**
 	 * Reveal the reviewer interests field on the registration form when a
-	 * user has opted to register as a reviewer
+	 * user has opted to register in any reviewer group
 	 *
 	 * @see: /templates/frontend/pages/userRegister.tpl
 	 */
 	function reviewerInterestsToggle() {
-		if (checkboxReviewerInterests.checked) {
-			document.getElementById('reviewerInterests').classList.remove('hidden');
-		} else {
-			document.getElementById('reviewerInterests').classList.add('hidden');
-		}
+		const isReviewer = Array.from(reviewerCheckboxes).some(checkbox => checkbox.checked);
+		document.getElementById('reviewerInterests').classList.toggle('hidden', !isReviewer);
 	}
 
-	// Update interests on page load and when the toggled is toggled
+	// Update interests on page load and when any reviewer checkbox is toggled
 	reviewerInterestsToggle();
-	checkboxReviewerInterests.addEventListener('click', reviewerInterestsToggle);
+	reviewerCheckboxes.forEach(checkbox => checkbox.addEventListener('change', reviewerInterestsToggle));
 })();
 
 // change article's blocks logic for small screens
