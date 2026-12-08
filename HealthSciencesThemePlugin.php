@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @file plugins/themes/healthSciences/HealthSciencesThemePlugin.inc.php
+ * @file plugins/themes/healthSciences/HealthSciencesThemePlugin.php
  *
  * Copyright (c) 2014-2026 Simon Fraser University
  * Copyright (c) 2003-2026 John Willinsky
