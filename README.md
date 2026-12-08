@@ -1,10 +1,10 @@
 # Health Sciences Theme
 
-| main        |3.4.0   |  3.3.0    |
-|--------- |  --- | ---- |
-| [![healthSciences](https://github.com/pkp/healthSciences/actions/workflows/main.yml/badge.svg)](https://github.com/pkp/healthSciences/actions/workflows/main.yml) | [![healthSciences](https://github.com/pkp/healthSciences/actions/workflows/stable-3_4_0.yml/badge.svg)](https://github.com/pkp/healthSciences/actions/workflows/stable-3_4_0.yml) | [![healthSciences](https://github.com/pkp/healthSciences/actions/workflows/stable-3_3_0.yml/badge.svg)](https://github.com/pkp/healthSciences/actions/workflows/stable-3_3_0.yml) |
+| main                                                                                                                                                              | 3.5.0                                                                                                                                                                             | 3.4.0                                                                                                                                                                             | 3.3.0                                                                                                                                                                             |
+|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [![healthSciences](https://github.com/pkp/healthSciences/actions/workflows/main.yml/badge.svg)](https://github.com/pkp/healthSciences/actions/workflows/main.yml) | [![healthSciences](https://github.com/pkp/healthSciences/actions/workflows/stable-3_5_0.yml/badge.svg)](https://github.com/pkp/healthSciences/actions/workflows/stable-3_5_0.yml) | [![healthSciences](https://github.com/pkp/healthSciences/actions/workflows/stable-3_4_0.yml/badge.svg)](https://github.com/pkp/healthSciences/actions/workflows/stable-3_4_0.yml) | [![healthSciences](https://github.com/pkp/healthSciences/actions/workflows/stable-3_3_0.yml/badge.svg)](https://github.com/pkp/healthSciences/actions/workflows/stable-3_3_0.yml) |
 
-An official theme for [OJS 3.1.1+](https://pkp.sfu.ca/ojs/) designed for health science journals or any journal that wants a clean, modern appearance.
+An official theme for [OJS 3](https://pkp.sfu.ca/ojs/) designed for health science journals or any journal that wants a clean, modern appearance.
 
 This theme was commissioned and is maintained by the [Public Knowledge Project](https://pkp.sfu.ca/). For all non-technical questions, please visit the [PKP Forum](https://forum.pkp.sfu.ca/).
 
@@ -85,6 +85,16 @@ If you'd like to use unreleased packages, you can clone this repository or follo
 - Health Sciences theme v1.1.2-1 is compatible with OJS 3.4.0.
 - Health Sciences theme v1.1.2-2 is compatible with OJS 3.4.0.
 - Health Sciences theme v1.1.2-3 is compatible with OJS 3.4.0.
+- Health Sciences theme v1.1.3 is compatible with OJS 3.5.0.
+
+Each OJS version has its own branch of the theme:
+
+| Branch | OJS version |
+| --- | --- |
+| `main` | Development version of OJS (not for production) |
+| `stable-3_5_0` | OJS 3.5.0 |
+| `stable-3_4_0` | OJS 3.4.0 |
+| `stable-3_3_0` | OJS 3.3.0 |
 
 ## Contribution
 
@@ -103,6 +113,8 @@ Suggestions for improving this guide can be made to support@publicknowledgeproje
 This plugin is licensed under the GNU General Public License. See the file LICENSE for the complete terms of this license.
 
 The PT Serif and Fira Sans fonts are distributed under the terms of the [Open Font License](https://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL).
+
+The bundled [Bootstrap](https://getbootstrap.com/) and [Popper](https://popper.js.org/) libraries are distributed under the terms of the [MIT License](https://opensource.org/licenses/MIT).
 
 ## Changelog
 

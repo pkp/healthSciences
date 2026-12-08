@@ -90,6 +90,9 @@
 
 	{/if}
 
+	{* Push the content after the current issue's header below the homepage image *}
+	<div class="homepage-issue-content{if $homepageImage && $issue}{if $issue->hasDescription()} issue-full-data{elseif $issue->getLocalizedCoverImageUrl()} issue-image-cover{else} issue-only-image{/if}{/if}">
+
 	{* display announcements before full issue *}
 	{if $numAnnouncementsHomepage && $announcements|@count}
 	<section class="row homepage-announcements">
@@ -99,7 +102,7 @@
 				<h3 class="homepage-announcement-title">{$announcement->getLocalizedData('title')|escape}</h3>
 				<p>{$announcement->getLocalizedData('descriptionShort')|strip_unsafe_html}
 					<br>
-					<a href="{url router=$smarty.const.ROUTE_PAGE page="announcement" op="view" path=$announcement->id}">
+					<a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="announcement" op="view" path=$announcement->id}">
 						{capture name="more" assign="more"}{translate key="common.more"}{/capture}
 						{translate key="plugins.themes.healthSciences.more" text=$more}
 					</a>
@@ -113,18 +116,20 @@
 	{/if}
 
 	{if $issue}
-		<div class="row issue-wrapper{if $homepageImage && $issue->hasDescription()} issue-full-data{elseif $homepageImage && $issue->getLocalizedCoverImageUrl()} issue-image-cover{elseif $homepageImage} issue-only-image{/if}">
+		<div class="row issue-wrapper">
 			<div class="col-12 col-lg-9">
+				<h2 class="visually-hidden">{translate key="issue.toc"}</h2>
 				{include file="frontend/objects/issue_toc.tpl" sectionHeading="h3"}
 			</div>
 		</div>
 
 		<div class="text-center">
-			<a class="btn" href="{url router=$smarty.const.ROUTE_PAGE page="issue" op="archive"}">
+			<a class="btn" href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="issue" op="archive"}">
 				{translate key="journal.viewAllIssues"}
 			</a>
 		</div>
 	{/if}
+	</div><!-- .homepage-issue-content -->
 
 	{* Additional Homepage Content *}
 	{if $additionalHomeContent}

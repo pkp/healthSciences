@@ -41,14 +41,14 @@
 		{else}
 			<p class="orcid-failure">
 				{if $orcidAPIError}
-					{$orcidAPIError}
+					{$orcidAPIError|escape}
 				{/if}
 				{if $invalidClient}
 					{translate key="orcid.invalidClient"}
 				{elseif $duplicateOrcid}
 					{translate key="orcid.verify.duplicateOrcid"}
 				{elseif $denied}
-					{translate key="orcid.authDenied"}
+					{translate key="orcid.verify.denied"}
 				{elseif $authFailure}
 					{translate key="orcid.authFailure"}
 				{else}

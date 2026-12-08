@@ -16,12 +16,12 @@
 			<div class="page-content">
 				{if $about}
 					<div class="site-about">
-						{$about|nl2br}
+						{$about}
 					</div>
 				{/if}
 			</div>
 			<div class="site-journals">
-				<h2 class="visually-hidden">{translate key="journal.journals"}</h2>
+				<h2 class="visually-hidden">{translate key="context.contexts"}</h2>
 				{if !$journals|@count}
 					<p>{translate key="site.noJournals"}</p>
 				{else}
@@ -39,10 +39,10 @@
 								<div class="site-journal-body">
 									<h3 class="site-journal-title">
 										<a href="{$url|escape}" rel="bookmark">
-											{$journal->getLocalizedName()}
+											{$journal->getLocalizedName()|escape}
 										</a>
 									</h3>
-									<div class="site-journal-description">{$description|nl2br}</div>
+									<div class="site-journal-description">{$description}</div>
 									<p class="links">
 										<a class="btn" href="{$url|escape}">
 											{translate key="site.journalView"}
