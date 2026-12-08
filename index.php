@@ -12,6 +12,6 @@
  *
  */
 
-require_once('HealthSciencesThemePlugin.inc.php');
+require_once('HealthSciencesThemePlugin.php');
 
 return new HealthSciencesThemePlugin();
