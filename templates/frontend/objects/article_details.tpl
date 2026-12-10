@@ -45,16 +45,15 @@
 					{capture assign="submissionUrl"}{url page="dashboard" op="editorial" workflowSubmissionId=$article->getId()}{/capture}
 					{translate key="submission.viewingPreview" url=$submissionUrl}
 				</div>
-			{/if}
 			{* Notification that this is an old version *}
-			{if $currentPublication->getId() !== $publication->getId()}
-			<div class="alert alert-primary" role="alert">
-				{capture assign="latestVersionUrl"}{url page="article" op="view" path=$article->getBestId()}{/capture}
-				{translate key="submission.outdatedVersion"
-					datePublished=$publication->getData('datePublished')|date_format:$dateFormatShort
-					urlRecentVersion=$latestVersionUrl|escape
-				}
-			</div>
+			{elseif $currentPublication->getId() !== $publication->getId()}
+				<div class="alert alert-primary" role="alert">
+					{capture assign="latestVersionUrl"}{url page="article" op="view" path=$article->getBestId()}{/capture}
+					{translate key="submission.outdatedVersion"
+						datePublished=$publication->getData('datePublished')|date_format:$dateFormatShort
+						urlRecentVersion=$latestVersionUrl|escape
+					}
+				</div>
 			{/if}
 
 			{* Title and issue details *}
@@ -111,7 +110,9 @@
 					{foreach from=$publication->getData('authors') item=authorString key=authorStringKey}
 						{strip}
 							<li>
-								{if count($authorString->getAffiliations()) > 0 or $authorString->getLocalizedBiography() or $authorString->getData('orcid')}
+								{* Link to the author's details when there's something to show, including the contributor role *}
+								{assign var=authorStringUserGroup value=$userGroupsById[$authorString->getData('userGroupId')]}
+								{if count($authorString->getAffiliations()) > 0 or $authorString->getLocalizedBiography() or $authorString->getData('orcid') or $authorStringUserGroup->showTitle}
 								<a class="author-string-href" href="#author-{$authorStringKey+1}">
 									<span>{$authorString->getFullName()|escape}</span>
 									<sup class="author-symbol author-plus">&plus;</sup>
@@ -435,9 +436,8 @@
 									{/if}
 								</a>
 							{/if}
-						{else}
-							{$licenseTerms}
 						{/if}
+						{$licenseTerms}
 					</div>
 				{/if}
 

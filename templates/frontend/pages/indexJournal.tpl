@@ -26,11 +26,16 @@
 
 <div class="container container-homepage-issue page-content">
 	{if $issue}
+		{* Show the title above the description only if it's set to be shown and isn't already the main heading *}
+		{assign var=issueDescriptionTitle value=''}
+		{if $issue->getIssueSeries() && $issue->getShowTitle()}
+			{assign var=issueDescriptionTitle value=$issue->getLocalizedTitle()}
+		{/if}
 		<h2 class="h5 homepage-issue-current">
 			{translate key="journal.currentIssue"}
 		</h2>
 		<div class="h1 homepage-issue-identifier">
-			{$issue->getIssueSeries()|escape}
+			{if $issue->getIssueSeries()}{$issue->getIssueSeries()|escape}{else}{$issue->getIssueIdentification()|escape}{/if}
 		</div>
 		<div class="h6 homepage-issue-published">
 			{translate key="plugins.themes.healthSciences.currentIssuePublished" date=$issue->getDatePublished()|date_format:$dateFormatLong}
@@ -52,8 +57,8 @@
 							{if $issue->hasDescription()}
 								<div class="homepage-issue-description">
 									<div class="h2">
-										{if $issue->getLocalizedTitle()}
-											{$issue->getLocalizedTitle()|escape}
+										{if $issueDescriptionTitle}
+											{$issueDescriptionTitle|escape}
 										{else}
 											{translate key="plugins.themes.healthSciences.issueDescription"}
 										{/if}

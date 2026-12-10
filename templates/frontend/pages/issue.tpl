@@ -25,6 +25,11 @@
 
 	{* Display an issue with the Table of Contents *}
 	{else}
+		{* Show the title above the description only if it's set to be shown and isn't already the main heading *}
+		{assign var=issueDescriptionTitle value=''}
+		{if $issue->getIssueSeries() && $issue->getShowTitle()}
+			{assign var=issueDescriptionTitle value=$issue->getLocalizedTitle()}
+		{/if}
 		<div class="page-header page-issue-header">
 
 		{* Indicate if this is only a preview *}
@@ -32,10 +37,12 @@
 			{include file="frontend/components/notification.tpl" messageKey="editor.issues.preview"}
 		{/if}
 
-			<h1>{$issue->getIssueSeries()|escape}</h1>
-			<div class="page-issue-date">
-				{translate key="plugins.themes.healthSciences.currentIssuePublished" date=$issue->getDatePublished()|date_format:$dateFormatLong}
-			</div>
+			<h1>{if $issue->getIssueSeries()}{$issue->getIssueSeries()|escape}{else}{$issue->getIssueIdentification()|escape}{/if}</h1>
+			{if $issue->getDatePublished()}
+				<div class="page-issue-date">
+					{translate key="plugins.themes.healthSciences.currentIssuePublished" date=$issue->getDatePublished()|date_format:$dateFormatLong}
+				</div>
+			{/if}
 
 			{* DOI *}
 			{assign var=doiObject value=$issue->getData('doiObject')}
@@ -71,14 +78,14 @@
 		</div>
 
 		<div class="row justify-content-center page-issue-details">
-			{if $issueGalleys || $issue->hasDescription() || $issue->getLocalizedTitle()}
+			{if $issueGalleys || $issue->hasDescription() || $issueDescriptionTitle}
 				<div class="col-lg-9">
 					<div class="page-issue-description-wrapper">
-						{if $issue->hasDescription() || $issue->getLocalizedTitle()}
+						{if $issue->hasDescription() || $issueDescriptionTitle}
 							<div class="page-issue-description">
 								<div class="h2">
-									{if $issue->getLocalizedTitle()}
-										{$issue->getLocalizedTitle()|escape}
+									{if $issueDescriptionTitle}
+										{$issueDescriptionTitle|escape}
 									{else}
 										{translate key="plugins.themes.healthSciences.issueDescription"}
 									{/if}

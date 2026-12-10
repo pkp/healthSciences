@@ -77,9 +77,6 @@ msgstr "Zobrazovat statistiky využití jako sloupcový graf."
 msgid "plugins.themes.healthSciences.option.displayStats.line"
 msgstr "Zobrazovat statistiky využití jako spojnicový graf."
 
-msgid "plugins.themes.healthSciences.displayStats.monthInitials"
-msgstr "Led Úno Bře Dub Kvě Čvn Čvc Srp Zář Říj Lis Pro"
-
 msgid "plugins.themes.healthSciences.displayStats.downloads"
 msgstr "Stažení"
 
