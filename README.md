@@ -27,6 +27,8 @@ If you'd like to use unreleased packages, you can clone this repository or follo
 
 **Theme Colour** | This theme allows the personalisation of the theme’s main colour. The default colour is a bright turquoise. If you wish to select your own palette (in `Settings` > `Website`), and for optimal results, we recommend selecting bold and vivid tones.
 
+**Usage Statistics** | The theme can show a chart of an article's views and downloads on the article page, as a bar or line chart. It is off by default and can be turned on in `Settings` > `Website` > `Appearance`.
+
 **Navigation Menu** | For the best user experience, we recommend limiting the number of items in your navigation menus. Research shows that users struggle to find what they are looking for in long lists.
 
 **Logo Image** | This is the image that contains the journal title. Simply using text is also an option here. Logo images should be:
@@ -85,7 +87,7 @@ If you'd like to use unreleased packages, you can clone this repository or follo
 - Health Sciences theme v1.1.2-1 is compatible with OJS 3.4.0.
 - Health Sciences theme v1.1.2-2 is compatible with OJS 3.4.0.
 - Health Sciences theme v1.1.2-3 is compatible with OJS 3.4.0.
-- Health Sciences theme v1.1.3 is compatible with OJS 3.5.0.
+- Health Sciences theme v1.1.3 is compatible with OJS 3.5.0. Its latest releases need OJS 3.5.0-4 or later.
 
 Each OJS version has its own branch of the theme:
 
