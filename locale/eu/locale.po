@@ -78,9 +78,6 @@ msgstr "Erabili diagramaren barra mota erabilera-estatistikak bistaratzeko."
 msgid "plugins.themes.healthSciences.option.displayStats.line"
 msgstr "Erabili diagramaren lerro mota erabilera-estatistikak bistaratzeko. "
 
-msgid "plugins.themes.healthSciences.displayStats.monthInitials"
-msgstr "Urt Ots Mar Api Maiatza Eka Uzt Abu Ira Urr Aza Abe"
-
 msgid "plugins.themes.healthSciences.displayStats.downloads"
 msgstr "Deskargak"
 

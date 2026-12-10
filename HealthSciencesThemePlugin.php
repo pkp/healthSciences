@@ -59,7 +59,7 @@ class HealthSciencesThemePlugin extends ThemePlugin
         // Update colour based on theme option
         $additionalLessVariables = [];
         $baseColour = $this->getOption('baseColour');
-        if (!preg_match('/^#[0-9a-fA-F]{1,6}$/', (string) $baseColour)) $baseColour = '#10BECA'; // pkp/pkp-lib#11974
+        if (!is_string($baseColour) || !preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $baseColour)) $baseColour = '#10BECA'; // pkp/pkp-lib#11974; LESS can't read other lengths
         if ($baseColour !== '#10BECA') {
             $additionalLessVariables[] = '@primary:' . $baseColour . ';';
             $additionalLessVariables[] = '
@@ -120,7 +120,7 @@ class HealthSciencesThemePlugin extends ThemePlugin
     /** @see ThemePlugin::saveOption */
     public function saveOption($name, $value, $contextId = null) {
         // Validate the base colour setting value.
-        if ($name == 'baseColour' && !preg_match('/^#[0-9a-fA-F]{1,6}$/', $value)) $value = null; // pkp/pkp-lib#11974
+        if ($name == 'baseColour' && (!is_string($value) || !preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $value))) $value = null; // pkp/pkp-lib#11974
         parent::saveOption($name, $value, $contextId);
     }
 
@@ -172,10 +172,15 @@ class HealthSciencesThemePlugin extends ThemePlugin
                 $loginUrl = preg_replace('/^http:/u', 'https:', $loginUrl);
             }
 
+            // The login modal can't display the captcha, which is only loaded on the login page
+            $isLoginCaptchaEnabled = (Config::getVar('captcha', 'recaptcha') && Config::getVar('captcha', 'captcha_on_login'))
+                || (Config::getVar('captcha', 'altcha') && Config::getVar('captcha', 'altcha_on_login'));
+
             $templateMgr->assign([
                 'languageToggleLocales' => $locales,
                 'loginUrl' => $loginUrl,
                 'brandImage' => 'templates/images/ojs_brand_white.png',
+                'isLoginCaptchaEnabled' => $isLoginCaptchaEnabled,
             ]);
         }
     }
