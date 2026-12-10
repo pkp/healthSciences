@@ -37,7 +37,7 @@
 	<div class="card-body">
 		<{$heading} class="card-title issue-summary-series">
 			<a href="{url op="view" path=$issue->getBestIssueId()}">
-				{$issueTitle|escape}
+				{$issueTitle}
 			</a>
 		</{$heading}>
 		{if $showTitle || $issue->getDatePublished()}

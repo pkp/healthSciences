@@ -29,7 +29,7 @@
 {/if}
 <form class="form-login" id="{$formId}" method="post" action="{$loginUrl}">
 	{csrf}
-	<input type="hidden" name="source" value="{$source|strip_unsafe_html|escape}"/>
+	<input type="hidden" name="source" value="{$source|default:""|escape}"/>
 
 	<fieldset>
 		<div class="form-group form-group-username">

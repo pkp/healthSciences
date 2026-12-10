@@ -17,10 +17,11 @@
 			<a href="{$parentUrl}" class="btn btn-text">
 				←
 				<span class="visually-hidden">
-					{if $issue}
-						{translate key="issue.return"}
-					{else}
+					{* $issue is also set for an article's PDF, so check for the submission *}
+					{if $submission}
 						{translate key="article.return"}
+					{else}
+						{translate key="issue.return"}
 					{/if}
 				</span>
 				{if $isLatestPublication}
