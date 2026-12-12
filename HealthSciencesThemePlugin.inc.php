@@ -171,11 +171,15 @@ class HealthSciencesThemePlugin extends ThemePlugin {
 
 			$orcidImage = $this->getPluginPath() . '/templates/images/orcid.png';
 
+			// The login modal can't display the captcha, which is only loaded on the login page
+			$isLoginCaptchaEnabled = Config::getVar('captcha', 'recaptcha') && Config::getVar('captcha', 'captcha_on_login');
+
 			$templateMgr->assign(array(
 				'languageToggleLocales' => $locales,
 				'loginUrl' => $loginUrl,
 				'brandImage' => 'templates/images/ojs_brand_white.png',
 				'orcidImage' => $orcidImage,
+				'isLoginCaptchaEnabled' => $isLoginCaptchaEnabled,
 			));
 		}
 	}
