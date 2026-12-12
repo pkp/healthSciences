@@ -32,7 +32,6 @@ describe('Theme plugin tests', function() {
 	};
 
 	const journalDescription = 'Sed elementum ligula sit amet velit gravida fermentum. Ut mi risus, dapibus nec tincidunt eget, tincidunt eget nulla.';
-	const categoryDescription = 'Maecenas imperdiet sodales ligula et tempor. Phasellus urna sem, efficitur sed nisi egestas, lacinia elementum quam.';
 
 	it('Enables and selects the theme', function() {
 		cy.login('admin', 'admin', 'publicknowledge');
@@ -95,33 +94,28 @@ describe('Theme plugin tests', function() {
 	it('Checks category pages & publication versioning', function() {
 		cy.login('admin', 'admin', journalPath);
 		cy.visit(path + '/management/settings/context');
-		cy.get('button').contains('Categories').click();
-		cy.get('#categoriesContainer a').contains('Add Category').click();
-		cy.waitJQuery();
-		cy.get('#categoryDetails').within(() => {
-			cy.get('input[name="name[en]"]').click().type('First category', {delay: 0});
-			cy.get('input[name="path"]').click().type('first-category', {delay: 0});
-			cy.get('textarea[name="description[en]"]').then(node => {
-				cy.setTinyMceContent(node.attr('id'), categoryDescription);
-			});
-			cy.get('button').contains('OK').click();
-		});
-		cy.waitJQuery();
+		cy.get('button[id="categories-button"]').click();
+		cy.addCategory('First category', 'first-category');
 		cy.visit('/index.php/publicknowledge/workflow/access/1');
-		cy.waitJQuery();
-		cy.get(`[data-cy="active-modal"] nav a:contains('Issue')`).click();
 
-		cy.get('.pkpFormField--options__optionLabel').contains('First category').click();
+		// The test data leaves Version of Record 1.1 unpublished, with an issue assigned, so publish it with the category
+		cy.openWorkflowMenu('Version of Record 1.1', 'Publication Settings');
+		cy.wait(2000);
+		cy.get('button').contains('Select Categories').click();
+		cy.contains('label', 'First category').find('input[type="checkbox"]').check();
+		cy.get('[data-cy="active-modal"] button').contains('Save').click();
 		cy.get('button').contains('Save').click();
 		cy.get('[role="status"]').contains('Saved');
 
-		cy.get(`[data-cy="active-modal"] nav a:contains('Title & Abstract')`).click();
+		cy.openWorkflowMenu('Version of Record 1.1', 'Title & Abstract');
 		cy.getTinyMceContent('titleAbstract-title-control-en').then((content) => {
 			cy.setTinyMceContent('titleAbstract-title-control-en', content + ' - version 2');
 		});
 		cy.get('button').contains('Save').click();
 		cy.get('[role="status"]').contains('Saved');
 		cy.get('button').contains('Publish').click();
+		cy.wait(1000);
+		cy.contains('All publication requirements have been met.');
 		cy.get('.pkpWorkflow__publishModal button').contains('Publish').click();
 		cy.wait(2000);
 
