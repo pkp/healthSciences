@@ -503,6 +503,16 @@
 					</div>
 				{/if}
 
+				{* Public comments *}
+				{if $enablePublicComments}
+					<div class="article-details-block article-details-comments" id="public-comments" data-vue-root>
+						<h2 class="article-details-heading">
+							{translate key="manager.userComment.comments"}
+						</h2>
+						<pkp-comments v-bind='{$userCommentsInitConfig|json_encode}'></pkp-comments>
+					</div>
+				{/if}
+
 				{* Licensing info *}
 				{assign 'licenseTerms' $currentContext->getLocalizedData('licenseTerms')}
 				{assign 'copyrightHolder' $publication->getLocalizedData('copyrightHolder')}

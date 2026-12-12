@@ -39,6 +39,14 @@
 	}
 }
 
+// Keep the theme's colours on a disabled button, which Bootstrap would make blue
+.btn-primary:disabled,
+.btn-primary.disabled {
+	background: @primary;
+	border-color: @btn-border-colour;
+	color: @contrast;
+}
+
 .btn-light {
 	border-color: @light-grey;
 	color: @light-grey;
