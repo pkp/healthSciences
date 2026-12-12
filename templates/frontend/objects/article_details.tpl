@@ -327,6 +327,18 @@
 					</div>
 				{/if}
 
+				{* Article number *}
+				{if $publication->getData('articleNumber')}
+					<div class="article-details-block article-details-article-number">
+						<h2 class="article-details-heading">
+							{translate key="submission.articleNumber"}
+						</h2>
+						<div class="article-details-article-number-value">
+							{$publication->getData('articleNumber')|escape}
+						</div>
+					</div>
+				{/if}
+
 				{* Data Availability Statement *}
 				{assign 'dataAvailability' $publication->getLocalizedData('dataAvailability')}
 				{if $dataAvailability}
