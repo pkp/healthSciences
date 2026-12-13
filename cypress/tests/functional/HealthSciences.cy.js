@@ -13,7 +13,6 @@ describe('Theme plugin tests', function() {
 	const path = '/' + index + '/' + journalPath + '/en';
 
 	const date = new Date();
-	const day = date.getDate() + '';
 	const month = (function() {
 		let numericMonth = (date.getMonth() + 1) + '';
 		if ([...numericMonth].length === 1) {
@@ -22,6 +21,7 @@ describe('Theme plugin tests', function() {
 		return numericMonth;
 	})();
 	const year = date.getFullYear() + '';
+	const tomorrow = new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1);
 
 	const user = {
 		'givenName': 'John',
@@ -139,13 +139,18 @@ describe('Theme plugin tests', function() {
 		cy.visit(path + '/' + 'search' + '/' + 'search');
 		cy.get('input[id="query"]').type('Antimicrobial', {delay: 0});
 
-		// Search from the first day of the current month till now
+		// Search from the first day of the current month to the end of today.
+		// "Published Before" leaves out the day it names, so end the search
+		// tomorrow. The year list stops at the latest publication year, so leave
+		// out the end date when tomorrow is in the next year.
 		cy.get('select[name="dateFromYear"]').select(year);
 		cy.get('select[name="dateFromMonth"]').select(month);
 		cy.get('select[name="dateFromDay"]').select('1');
-		cy.get('select[name="dateToYear"]').select(year);
-		cy.get('select[name="dateToMonth"]').select(month);
-		cy.get('select[name="dateToDay"]').select(day);
+		if (tomorrow.getFullYear() === date.getFullYear()) {
+			cy.get('select[name="dateToYear"]').select(year);
+			cy.get('select[name="dateToMonth"]').select(String(tomorrow.getMonth() + 1).padStart(2, '0'));
+			cy.get('select[name="dateToDay"]').select(String(tomorrow.getDate()));
+		}
 
 		cy.get('button[type="submit"]').contains('Search').click();
 		cy.get('.search-results').children().should('have.length', 2);
