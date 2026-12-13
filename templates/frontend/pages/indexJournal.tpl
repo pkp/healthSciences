@@ -18,6 +18,13 @@
  *}
 {include file="frontend/components/header.tpl" pageTitleTranslated=$currentJournal->getLocalizedName()}
 
+{* Links to the journal's categories, before the homepage image so that they don't sit on it *}
+{if $categories && $categories->count()}
+	<div class="container">
+		{include file="frontend/components/categoryHeader.tpl" categories=$categories}
+	</div>
+{/if}
+
 {if $homepageImage}
 	<div class="homepage-image{if $issue} homepage-image-behind-issue{/if}">
 		<img src="{$publicFilesDir}/{$homepageImage.uploadName|escape:"url"}" alt="{$homepageImageAltText|escape}">
@@ -132,6 +139,15 @@
 			<a class="btn" href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="issue" op="archive"}">
 				{translate key="journal.viewAllIssues"}
 			</a>
+		</div>
+	{/if}
+
+	{* Latest published articles *}
+	{if $publishedPublications && $publishedPublications->count()}
+		<div class="row issue-wrapper">
+			<div class="col-12 col-lg-9">
+				{include file="frontend/objects/latest_article.tpl" articles=$publishedPublications heading="h2"}
+			</div>
 		</div>
 	{/if}
 	</div><!-- .homepage-issue-content -->

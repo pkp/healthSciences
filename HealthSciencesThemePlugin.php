@@ -14,6 +14,7 @@
  */
 
 use APP\core\Application;
+use APP\journal\enums\JournalContentOption;
 use PKP\config\Config;
 use PKP\facades\Locale;
 use PKP\plugins\Hook;
@@ -33,6 +34,13 @@ class HealthSciencesThemePlugin extends ThemePlugin
             'label' => __('plugins.themes.healthSciences.option.colour.label'),
             'description' => __('plugins.themes.healthSciences.option.colour.description'),
             'default' => '#10BECA',
+        ]);
+
+        $this->addOption('journalContentOrganization', 'FieldOptions', [
+            'label' => __('manager.setup.journalContentOrganization'),
+            'description' => __('manager.setup.journalContentOrganization.description'),
+            'options' => JournalContentOption::getOptions(),
+            'default' => JournalContentOption::default(),
         ]);
 
         // Add usage stats display options
