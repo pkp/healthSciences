@@ -106,7 +106,7 @@
 	<div class="homepage-issue-content{if $homepageImage && $issue}{if $issue->hasDescription()} issue-full-data{elseif $issue->getLocalizedCoverImageUrl()} issue-image-cover{else} issue-only-image{/if}{/if}">
 
 	{* display announcements before full issue *}
-	{if $numAnnouncementsHomepage && $announcements|@count}
+	{if $numAnnouncementsHomepage && $announcements && $announcements|@count}
 	<section class="row homepage-announcements">
 		<h2 class="visually-hidden">{translate key="announcement.announcementsHome"}</h2>
 		{foreach from=$announcements item=announcement}
