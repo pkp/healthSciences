@@ -40,7 +40,7 @@
 	<div class="page-header row">
 		<div class="col-lg article-meta-mobile">
 			{* Indicate if this is only a preview *}
-			{if $publication->getData('status') !== PKP\submission\PKPSubmission::STATUS_PUBLISHED}
+			{if $publication->getData('status') !== PKP\publication\PKPPublication::STATUS_PUBLISHED}
 				<div class="alert alert-primary" role="alert">
 					{capture assign="submissionUrl"}{url page="dashboard" op="editorial" workflowSubmissionId=$article->getId()}{/capture}
 					{translate key="submission.viewingPreview" url=$submissionUrl}
