@@ -99,6 +99,25 @@
 	padding-bottom: 2rem;
 }
 
+// Links to the journal's categories
+.homepage-categories-list {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem;
+	margin: 2rem 0;
+	padding-left: 0;
+	list-style: none;
+}
+
+// The journal's latest articles
+.homepage-latest {
+	margin-top: 2rem;
+	border-top: 1px solid @faded-grey;
+
+	.pagination:extend(.page-search .pagination all) {}
+}
+
 .homepage-additional-content {
 	margin-top: 4rem;
 	margin-bottom: 4rem;

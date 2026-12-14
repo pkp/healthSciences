@@ -40,7 +40,7 @@
 	<div class="page-header row">
 		<div class="col-lg article-meta-mobile">
 			{* Indicate if this is only a preview *}
-			{if $publication->getData('status') !== PKP\submission\PKPSubmission::STATUS_PUBLISHED}
+			{if $publication->getData('status') !== PKP\publication\PKPPublication::STATUS_PUBLISHED}
 				<div class="alert alert-primary" role="alert">
 					{capture assign="submissionUrl"}{url page="dashboard" op="editorial" workflowSubmissionId=$article->getId()}{/capture}
 					{translate key="submission.viewingPreview" url=$submissionUrl}
@@ -167,6 +167,19 @@
 									{/foreach}
 								</div>
 							{/if}
+							{if $author->getData('creditRoles')->isNotEmpty()}
+								<div class="article-details-author-credit-roles">
+									{foreach $author->getData('creditRoles') as $credit}
+										{strip}
+										{$creditRoleTerms.roles[$credit.role]|escape}
+										{if $creditRoleTerms.degrees[$credit.degree]}
+											&nbsp;({$creditRoleTerms.degrees[$credit.degree]|escape})
+										{/if}
+										{if !$credit@last}{translate key="common.commaListSeparator"}{/if}
+										{/strip}
+									{/foreach}
+								</div>
+							{/if}
 							{if $author->getData('orcid')}
 								<div class="article-details-author-orcid">
 									<a href="{$author->getData('orcid')|escape}" target="_blank">
@@ -261,7 +274,7 @@
 							</h2>
 							<ul>
 							{foreach from=array_reverse($article->getPublishedPublications()) item=iPublication}
-								{capture assign="name"}{translate key="submission.versionIdentity" datePublished=$iPublication->getData('datePublished')|date_format:$dateFormatShort version=$iPublication->getData('version')}{/capture}
+								{capture assign="name"}{translate key="submission.versionIdentity" datePublished=$iPublication->getData('datePublished')|date_format:$dateFormatShort version=$iPublication->getData('versionString')}{/capture}
 								<li>
 									{if $iPublication->getId() === $publication->getId()}
 										{$name}
@@ -278,13 +291,21 @@
 				{/if}
 
 				{* Article Galleys (sidebar -- only visible on small devices) *}
-				{if $primaryGalleys}
+				{if $primaryGalleys || $jatsDownloadUrl}
 					<div class="article-details-block article-details-galleys article-details-galleys-sidebar">
 						{foreach from=$primaryGalleys item=galley}
 							<div class="article-details-galley">
 								{include file="frontend/objects/galley_link.tpl" parent=$article publication=$publication galley=$galley purchaseFee=$currentJournal->getData('purchaseArticleFee') purchaseCurrency=$currentJournal->getData('currency')}
 							</div>
 						{/foreach}
+						{* JATS XML Link *}
+						{if $jatsDownloadUrl}
+							<div class="article-details-galley">
+								<a class="btn btn-primary xml" href="{$jatsDownloadUrl|escape}">
+									{translate key="publication.jats.download"}
+								</a>
+							</div>
+						{/if}
 					</div>
 				{/if}
 
@@ -327,6 +348,18 @@
 					</div>
 				{/if}
 
+				{* Article number *}
+				{if $publication->getData('articleNumber')}
+					<div class="article-details-block article-details-article-number">
+						<h2 class="article-details-heading">
+							{translate key="submission.articleNumber"}
+						</h2>
+						<div class="article-details-article-number-value">
+							{$publication->getData('articleNumber')|escape}
+						</div>
+					</div>
+				{/if}
+
 				{* Data Availability Statement *}
 				{assign 'dataAvailability' $publication->getLocalizedData('dataAvailability')}
 				{if $dataAvailability}
@@ -335,6 +368,46 @@
 							{translate key="submission.dataAvailability"}
 						</h2>
 						{$dataAvailability|strip_unsafe_html}
+					</div>
+				{/if}
+
+				{* Funding Statement *}
+				{if $publication->getLocalizedData('fundingStatement')}
+					<div class="article-details-block article-details-funding-statement" id="funding-statement">
+						<h2 class="article-details-heading">
+							{translate key="submission.fundingStatement"}
+						</h2>
+						{$publication->getLocalizedData('fundingStatement')|strip_unsafe_html}
+					</div>
+				{/if}
+
+				{* Funders *}
+				{if $article->getData('funders')->isNotEmpty()}
+					<div class="article-details-block article-details-funders" id="funding-data">
+						<h2 class="article-details-heading">
+							{translate key="submission.funders"}
+						</h2>
+						<ul class="article-details-funders-value">
+							{foreach from=$article->getData('funders') item=funder}
+								<li>
+									<span class="funder">
+										{$funder->getLocalizedData('name')|escape}
+										{if $funder->ror}<a class="rorImage" href="{$funder->ror|escape}">{$rorIdIcon|trim}</a>{/if}
+									</span>
+									{if $funder->grants}
+										<ul>
+											{foreach from=$funder->grants item=grant}
+												<li>
+													{if $grant.grantName}<span>{$grant.grantName|escape}</span><br />{/if}
+													{if $grant.grantNumber}<span>{translate key="submission.funders.funder.grant.number"} {$grant.grantNumber|escape}</span><br />{/if}
+													{if $grant.grantDoi}<span>{translate key="submission.funders.funder.grant.doi"} <a href="https://doi.org/{$grant.grantDoi|escape}">https://doi.org/{$grant.grantDoi|escape}</a></span>{/if}
+												</li>
+											{/foreach}
+										</ul>
+									{/if}
+								</li>
+							{/foreach}
+						</ul>
 					</div>
 				{/if}
 
@@ -377,6 +450,14 @@
 					</div>
 				{/if}
 
+				{* Plain language summary *}
+				{if $publication->getLocalizedData('plainLanguageSummary')}
+					<div class="article-details-block article-details-plain-language-summary">
+						<h2 class="article-details-heading">{translate key="submission.plainLanguageSummary"}</h2>
+						{$publication->getLocalizedData('plainLanguageSummary')|strip_unsafe_html}
+					</div>
+				{/if}
+
 				{* DOI for small screens only *}
 				{if $doiObject}
 					{assign var="doiUrl" value=$doiObject->getData('resolvingUrl')|escape}
@@ -386,13 +467,21 @@
 				{/if}
 
 				{* Article Galleys (bottom) *}
-				{if $primaryGalleys}
+				{if $primaryGalleys || $jatsDownloadUrl}
 					<div class="article-details-block article-details-galleys article-details-galleys-btm">
 						{foreach from=$primaryGalleys item=galley}
 							<div class="article-details-galley">
 								{include file="frontend/objects/galley_link.tpl" parent=$article publication=$publication galley=$galley purchaseFee=$currentJournal->getData('purchaseArticleFee') purchaseCurrency=$currentJournal->getData('currency')}
 							</div>
 						{/foreach}
+						{* JATS XML Link *}
+						{if $jatsDownloadUrl}
+							<div class="article-details-galley">
+								<a class="btn btn-primary xml" href="{$jatsDownloadUrl|escape}">
+									{translate key="publication.jats.download"}
+								</a>
+							</div>
+						{/if}
 					</div>
 				{/if}
 
@@ -405,12 +494,22 @@
 						<div class="article-details-references-value">
 							{if count($parsedCitations)}
 								{foreach from=$parsedCitations item=parsedCitation}
-									<p>{$parsedCitation->getCitationWithLinks()|strip_unsafe_html}</p>
+									<p>{$parsedCitation->getRawCitationWithLinks()|strip_unsafe_html} {call_hook name="Templates::Article::Details::Reference" citation=$parsedCitation}</p>
 								{/foreach}
 							{else}
 								{$publication->getData('citationsRaw')|escape|nl2br}
 							{/if}
 						</div>
+					</div>
+				{/if}
+
+				{* Public comments *}
+				{if $enablePublicComments}
+					<div class="article-details-block article-details-comments" id="public-comments" data-vue-root>
+						<h2 class="article-details-heading">
+							{translate key="manager.userComment.comments"}
+						</h2>
+						<pkp-comments v-bind='{$userCommentsInitConfig|json_encode}'></pkp-comments>
 					</div>
 				{/if}
 

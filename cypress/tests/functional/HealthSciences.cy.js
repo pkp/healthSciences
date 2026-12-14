@@ -13,7 +13,6 @@ describe('Theme plugin tests', function() {
 	const path = '/' + index + '/' + journalPath + '/en';
 
 	const date = new Date();
-	const day = date.getDate() + '';
 	const month = (function() {
 		let numericMonth = (date.getMonth() + 1) + '';
 		if ([...numericMonth].length === 1) {
@@ -22,6 +21,7 @@ describe('Theme plugin tests', function() {
 		return numericMonth;
 	})();
 	const year = date.getFullYear() + '';
+	const tomorrow = new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1);
 
 	const user = {
 		'givenName': 'John',
@@ -32,7 +32,6 @@ describe('Theme plugin tests', function() {
 	};
 
 	const journalDescription = 'Sed elementum ligula sit amet velit gravida fermentum. Ut mi risus, dapibus nec tincidunt eget, tincidunt eget nulla.';
-	const categoryDescription = 'Maecenas imperdiet sodales ligula et tempor. Phasellus urna sem, efficitur sed nisi egestas, lacinia elementum quam.';
 
 	it('Enables and selects the theme', function() {
 		cy.login('admin', 'admin', 'publicknowledge');
@@ -95,33 +94,28 @@ describe('Theme plugin tests', function() {
 	it('Checks category pages & publication versioning', function() {
 		cy.login('admin', 'admin', journalPath);
 		cy.visit(path + '/management/settings/context');
-		cy.get('button').contains('Categories').click();
-		cy.get('#categoriesContainer a').contains('Add Category').click();
-		cy.waitJQuery();
-		cy.get('#categoryDetails').within(() => {
-			cy.get('input[name="name[en]"]').click().type('First category', {delay: 0});
-			cy.get('input[name="path"]').click().type('first-category', {delay: 0});
-			cy.get('textarea[name="description[en]"]').then(node => {
-				cy.setTinyMceContent(node.attr('id'), categoryDescription);
-			});
-			cy.get('button').contains('OK').click();
-		});
-		cy.waitJQuery();
+		cy.get('button[id="categories-button"]').click();
+		cy.addCategory('First category', 'first-category');
 		cy.visit('/index.php/publicknowledge/workflow/access/1');
-		cy.waitJQuery();
-		cy.get(`[data-cy="active-modal"] nav a:contains('Issue')`).click();
 
-		cy.get('.pkpFormField--options__optionLabel').contains('First category').click();
+		// The test data leaves Version of Record 1.1 unpublished, with an issue assigned, so publish it with the category
+		cy.openWorkflowMenu('Version of Record 1.1', 'Publication Settings');
+		cy.wait(2000);
+		cy.get('button').contains('Select Categories').click();
+		cy.contains('label', 'First category').find('input[type="checkbox"]').check();
+		cy.get('[data-cy="active-modal"] button').contains('Save').click();
 		cy.get('button').contains('Save').click();
 		cy.get('[role="status"]').contains('Saved');
 
-		cy.get(`[data-cy="active-modal"] nav a:contains('Title & Abstract')`).click();
+		cy.openWorkflowMenu('Version of Record 1.1', 'Title & Abstract');
 		cy.getTinyMceContent('titleAbstract-title-control-en').then((content) => {
 			cy.setTinyMceContent('titleAbstract-title-control-en', content + ' - version 2');
 		});
 		cy.get('button').contains('Save').click();
 		cy.get('[role="status"]').contains('Saved');
 		cy.get('button').contains('Publish').click();
+		cy.wait(1000);
+		cy.contains('All publication requirements have been met.');
 		cy.get('.pkpWorkflow__publishModal button').contains('Publish').click();
 		cy.wait(2000);
 
@@ -145,15 +139,19 @@ describe('Theme plugin tests', function() {
 		cy.visit(path + '/' + 'search' + '/' + 'search');
 		cy.get('input[id="query"]').type('Antimicrobial', {delay: 0});
 
-		// Search from the first day of the current month till now
+		// Search from the first day of the current month to the end of today.
+		// "Published Before" leaves out the day it names, so end the search
+		// tomorrow. The year list stops at the latest publication year, so leave
+		// out the end date when tomorrow is in the next year.
 		cy.get('select[name="dateFromYear"]').select(year);
 		cy.get('select[name="dateFromMonth"]').select(month);
 		cy.get('select[name="dateFromDay"]').select('1');
-		cy.get('select[name="dateToYear"]').select(year);
-		cy.get('select[name="dateToMonth"]').select(month);
-		cy.get('select[name="dateToDay"]').select(day);
+		if (tomorrow.getFullYear() === date.getFullYear()) {
+			cy.get('select[name="dateToYear"]').select(year);
+			cy.get('select[name="dateToMonth"]').select(String(tomorrow.getMonth() + 1).padStart(2, '0'));
+			cy.get('select[name="dateToDay"]').select(String(tomorrow.getDate()));
+		}
 
-		cy.get('input[name="authors"]').type('Vajiheh Karbasizaed', {delay: 0});
 		cy.get('button[type="submit"]').contains('Search').click();
 		cy.get('.search-results').children().should('have.length', 2);
 		cy.get('.article-summary-title a').first().click();
