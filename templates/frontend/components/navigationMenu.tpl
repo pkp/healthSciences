@@ -24,7 +24,7 @@
 				{assign var="hasChildren" value=true}
 			{/if}
 			<li class="{$liClass|escape} {$navigationMenuItemAssignment->navigationMenuItem->getType()|lower}{if $hasChildren} dropdown{/if}">
-				<a href="{$navigationMenuItemAssignment->navigationMenuItem->getUrl()}"
+				<a href="{$navigationMenuItemAssignment->navigationMenuItem->getUrl()|escape}"
 					class="nav-link{if $hasChildren} dropdown-toggle{/if}"
 					{if $hasChildren}
 						id="{'navMenuDropdown'|concat:$field}"
@@ -33,14 +33,14 @@
 						aria-expanded="false"
 					{/if}
 				>
-					{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}
+					{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()|escape}
 				</a>
 				{if $hasChildren}
 					<div class="dropdown-menu{if $id === 'userNav'} dropdown-menu-right{/if}" aria-labelledby="{'navMenuDropdown'|concat:$field}">
 						{foreach key=childField item=childNavigationMenuItemAssignment from=$navigationMenuItemAssignment->children}
 							{if $childNavigationMenuItemAssignment->navigationMenuItem->getIsDisplayed()}
-								<a class="dropdown-item" href="{$childNavigationMenuItemAssignment->navigationMenuItem->getUrl()}">
-									{$childNavigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}
+								<a class="dropdown-item" href="{$childNavigationMenuItemAssignment->navigationMenuItem->getUrl()|escape}">
+									{$childNavigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()|escape}
 								</a>
 							{/if}
 						{/foreach}
